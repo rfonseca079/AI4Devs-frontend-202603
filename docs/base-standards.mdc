@@ -1,0 +1,59 @@
+---
+description: This document contains all development rules and guidelines for this project, applicable to all AI agents working in Cursor.
+alwaysApply: true
+---
+
+## 1. Core Principles
+
+- **Small tasks, one at a time**: Always work in baby steps, one at a time. Never go forward more than one step.
+- **Test-Driven Development**: Start with failing tests for any new functionality (TDD), according to the task details.
+- **Type Safety**: All code must be fully typed.
+- **Clear Naming**: Use clear, descriptive names for all variables and functions.
+- **Incremental Changes**: Prefer incremental, focused changes over large, complex modifications.
+- **Question Assumptions**: Always question assumptions and inferences.
+- **Pattern Detection**: Detect and highlight repeated code patterns.
+
+## 2. Language Standards
+
+- **English Only**: All technical artifacts must always use English, including:
+    - Code (variables, functions, classes, comments, error messages, log messages)
+    - Documentation (README, guides, API docs)
+    - Jira tickets (titles, descriptions, comments)
+    - Data schemas and database names
+    - Configuration files and scripts
+    - Git commit messages
+    - Test names and descriptions
+
+## 3. Specific Standards
+
+For detailed standards and guidelines specific to different areas of the project, refer to:
+
+- [Backend Standards](./backend-standards.mdc) — API development, database patterns, testing, security and backend best practices
+- [Frontend Standards](./frontend-standards.mdc) — React components, UI/UX guidelines, and frontend architecture
+- [Documentation Standards](./documentation-standards.mdc) — Technical documentation structure, formatting, and maintenance guidelines
+
+## 4. Project Documentation
+
+| Artifact | Location |
+|----------|----------|
+| API specification | `backend/api-spec.yaml` |
+| Data model | `backend/ModeloDatos.md` |
+| Backend good practices | `backend/ManifestoBuenasPracticas.md` |
+| Development setup | `docs/development_guide.md` |
+| Implementation plans | `docs/plans/` (or OpenSpec `changes/` when installed) |
+
+## 5. Project Skills
+
+- Skills live in `ai-specs/skills`.
+- When a request matches a skill, load and follow the corresponding `SKILL.md` automatically before continuing.
+- Also load any referenced files in the skill folder (for example, `references/*.md`) when the skill requires them.
+
+## 6. Cursor Workflow
+
+This project uses the **ai-specs** framework with Cursor commands and agents:
+
+- **Commands** (`.cursor/commands/`): `enrich-us`, `plan-frontend-ticket`, `plan-backend-ticket`, `develop-frontend`, `develop-backend`, `commit`, `update-docs`, `explain`, `meta-prompt`
+- **Agents** (`.cursor/agents/`): `frontend-developer`, `backend-developer`, `product-strategy-analyst`
+- **Rules** (`.cursor/rules/`): Always-applied project standards
+
+Source of truth for commands and agents: `ai-specs/.commands/` and `ai-specs/.agents/`.
